@@ -48,9 +48,13 @@ class GameScene extends Phaser.Scene {
 
     // ---- ENEMY CARS ----
     this.enemyCars = [];
+    const lanePositions = [
+      width * 0.2, width * 0.35, width * 0.5, width * 0.65, width * 0.8
+    ];
+    Phaser.Utils.Array.Shuffle(lanePositions);
     for (let i = 0; i < LevelManager.carsPerLevel; i++) {
-      const ex = Phaser.Math.Between(60, width - 60);
-      const ey = -120 - i * 180;
+      const ex = lanePositions[i % lanePositions.length];
+      const ey = -120 - i * 200; // Well spread out vertically
       let enemy;
       if (this.textures.exists('car_enemy')) {
         enemy = this.physics.add.image(ex, ey, 'car_enemy');

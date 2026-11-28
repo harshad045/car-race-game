@@ -3,11 +3,11 @@
 // =============================================
 
 const ACCESSORIES = [
-  { id: 'engine_v1',   name: '⚡ Engine V1',    basePrice: 30,  ability: 'Speed +10%' },
-  { id: 'tyre_sport',  name: '🛞 Sport Tyre',    basePrice: 30,  ability: 'Grip +10%' },
-  { id: 'colour_red',  name: '🔴 Red Paint',     basePrice: 30,  ability: 'Style' },
-  { id: 'colour_blue', name: '🔵 Blue Paint',    basePrice: 30,  ability: 'Style' },
-  { id: 'boost_turbo', name: '🚀 Turbo Boost',   basePrice: 45,  ability: 'Boost +20%' },
+  { id: 'engine_v1',   name: 'Engine V1',    basePrice: 30,  ability: 'Speed +10%' },
+  { id: 'tyre_sport',  name: 'Sport Tyre',   basePrice: 30,  ability: 'Grip +10%'  },
+  { id: 'colour_red',  name: 'Red Paint',    basePrice: 30,  ability: 'Style'      },
+  { id: 'colour_blue', name: 'Blue Paint',   basePrice: 30,  ability: 'Style'      },
+  { id: 'boost_turbo', name: 'Turbo Boost',  basePrice: 45,  ability: 'Boost +20%' },
 ];
 
 class GarageScene extends Phaser.Scene {
@@ -49,7 +49,7 @@ class GarageScene extends Phaser.Scene {
         fontSize: '14px', fill: '#95a5a6', fontFamily: 'Arial'
       });
 
-      const priceText = this.add.text(30, y + 50, `Price: ₹${price}`, {
+      const priceText = this.add.text(30, y + 50, `Price: ${price} coins`, {
         fontSize: '14px', fill: '#e74c3c', fontFamily: 'Arial'
       });
 
@@ -66,7 +66,7 @@ class GarageScene extends Phaser.Scene {
           this.purchaseCounts[item.id] = currentCount + 1;
           localStorage.setItem('carrace_purchases', JSON.stringify(this.purchaseCounts));
           const newPrice = item.basePrice + (currentCount + 1) * 15;
-          priceText.setText(`Price: ₹${newPrice}`);
+          priceText.setText(`Price: ${newPrice} coins`);
           this.coinText.setText(`💰 ${Currency.getCoins()} Coins`);
           this.showToast(`✅ ${item.name} purchased!`);
         } else {
