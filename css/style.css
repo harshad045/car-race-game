@@ -231,18 +231,18 @@ html, body {
   background: rgba(8, 8, 25, 0.95);
   border: 2px solid #2980b9;
   border-radius: 20px;
-  padding: 32px 40px;
+  padding: 20px 28px;
   color: white;
-  width: min(90vw, 500px);
-  max-height: 85vh;
+  width: min(92vw, 480px);
+  max-height: 92vh;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 10px;
   backdrop-filter: blur(8px);
   box-shadow: 0 0 60px rgba(41,128,185,0.2);
 }
-.garage-panel h2 { font-size: 28px; color: #f39c12; text-align: center; }
+.garage-panel h2 { font-size: 24px; color: #f39c12; text-align: center; }
 
 .garage-item {
   display: flex;
@@ -250,8 +250,8 @@ html, body {
   background: rgba(255,255,255,0.05);
   border: 1px solid rgba(255,255,255,0.1);
   border-radius: 12px;
-  padding: 14px 18px;
-  gap: 14px;
+  padding: 10px 14px;
+  gap: 12px;
   transition: background 0.2s;
 }
 .garage-item:hover { background: rgba(255,255,255,0.1); }

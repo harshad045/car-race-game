@@ -790,14 +790,15 @@
     lastTime = now;
 
     if (gameMode === 'menu' || gameMode === 'garage' || gameMode === 'ended') {
-      // Showcase orbit around player car
+      // Showcase orbit around player car (offset so car is visible beside UI)
       showcaseAngle += dt * 0.45;
+      const offsetX = window.innerWidth > 700 ? -1.8 : 0;
       camera.position.set(
-        Math.sin(showcaseAngle) * 5.8,
-        2.5,
-        Math.cos(showcaseAngle) * 5.8
+        Math.sin(showcaseAngle) * 5.6 + offsetX,
+        2.3,
+        Math.cos(showcaseAngle) * 5.6
       );
-      camera.lookAt(0, 0.6, 0);
+      camera.lookAt(offsetX * 0.8, 0.5, 0);
       if (roadTexture) roadTexture.offset.y -= dt * 0.4;
     } else if (gameMode === 'race') {
       updateRace(dt);
@@ -1213,6 +1214,7 @@
   }
 
   function showToast(msg) {
+    document.querySelectorAll('.toast').forEach((el) => el.remove());
     const t = document.createElement('div');
     t.className = 'toast';
     t.textContent = msg;
