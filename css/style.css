@@ -1,28 +1,297 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* ========================================
+   Car Race 3D — Global Styles
+   ======================================== */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 html, body {
-  width: 100%;
-  height: 100%;
-  background-color: #000;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  width: 100%; height: 100%;
+  background: #000;
+  font-family: 'Arial', sans-serif;
   overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-#game-container {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-canvas {
+/* Three.js canvas always fills the screen */
+#game-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
   display: block;
-  /* Phaser Scale.FIT handles the sizing */
+}
+
+/* ---- SCREENS ---- */
+.screen {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+}
+.screen.active {
+  display: flex;
+  pointer-events: auto;
+}
+
+/* ---- MENU PANEL ---- */
+.menu-panel {
+  background: rgba(8, 8, 25, 0.93);
+  border: 2px solid #f39c12;
+  border-radius: 20px;
+  padding: 44px 55px;
+  text-align: center;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  min-width: 300px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 60px rgba(243,156,18,0.2), 0 20px 60px rgba(0,0,0,0.6);
+}
+
+.menu-panel h1 {
+  font-size: 44px;
+  font-weight: 900;
+  color: #f39c12;
+  text-shadow: 0 0 30px #f39c12, 0 0 60px #f39c1288;
+  letter-spacing: 2px;
+}
+
+.menu-panel h2 {
+  font-size: 32px;
+  font-weight: 800;
+  color: #2ecc71;
+  text-shadow: 0 0 20px #2ecc71;
+}
+
+.coin-display {
+  font-size: 22px;
+  color: #f1c40f;
+  font-weight: bold;
+  text-shadow: 0 0 10px #f1c40f88;
+}
+
+.level-display {
+  font-size: 17px;
+  color: #bdc3c7;
+}
+
+/* ---- BUTTONS ---- */
+.btn {
+  padding: 15px 0;
+  font-size: 20px;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  color: white;
+  width: 230px;
+  letter-spacing: 1px;
+  transition: transform 0.1s, filter 0.2s;
+}
+.btn:hover  { filter: brightness(1.15); }
+.btn:active { transform: scale(0.95); }
+
+.btn-green  { background: linear-gradient(135deg, #27ae60, #1e8449); box-shadow: 0 4px 20px rgba(39,174,96,0.4); }
+.btn-blue   { background: linear-gradient(135deg, #2980b9, #1a5276); box-shadow: 0 4px 20px rgba(41,128,185,0.4); }
+.btn-gray   { background: linear-gradient(135deg, #555, #333); }
+.btn-purple { background: linear-gradient(135deg, #8e44ad, #6c3483); box-shadow: 0 4px 20px rgba(142,68,173,0.4); }
+.btn-red    { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+
+/* ---- IN-GAME HUD ---- */
+#screen-hud {
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-direction: column;
+  pointer-events: none;
+  backdrop-filter: none;
+}
+#screen-hud.active { pointer-events: auto; }
+
+#hud-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.75), transparent);
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+}
+#hud-coins  { color: #f1c40f; text-shadow: 0 0 8px #f1c40f88; }
+#hud-level  { flex: 1; text-align: center; color: #bdc3c7; font-size: 15px; }
+#hud-speed  { color: #2ecc71; font-size: 16px; }
+#btn-mute {
+  background: none; border: none; color: white;
+  font-size: 22px; cursor: pointer; pointer-events: auto; margin-left: 4px;
+}
+
+#hud-map-label {
+  position: fixed;
+  top: 54px; left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.75);
+  font-size: 14px;
+  font-weight: bold;
+  text-shadow: 1px 1px 4px black;
+  pointer-events: none;
+  letter-spacing: 2px;
+}
+
+#boost-indicator {
+  position: fixed;
+  top: 90px; left: 50%;
+  transform: translateX(-50%);
+  color: #f1c40f;
+  font-size: 26px;
+  font-weight: 900;
+  text-shadow: 0 0 20px #f1c40f;
+  pointer-events: none;
+  animation: pulse 0.4s infinite alternate;
+}
+@keyframes pulse { from { opacity: 1; } to { opacity: 0.5; } }
+
+/* Timer bar at bottom */
+#timer-bar-wrap {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: 8px;
+  background: rgba(0,0,0,0.4);
+  pointer-events: none;
+}
+#timer-bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(to right, #2ecc71, #27ae60);
+  transition: background 0.5s;
+  border-radius: 0 4px 4px 0;
+}
+
+/* ---- BOSS HUD ---- */
+#screen-boss-hud {
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-direction: column;
+  pointer-events: none;
+}
+#screen-boss-hud.active { pointer-events: auto; }
+
+#boss-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: linear-gradient(to right, rgba(150,0,0,0.7), rgba(50,0,80,0.7));
+  color: #e74c3c;
+  font-size: 20px;
+  font-weight: bold;
+}
+#btn-boss-mute {
+  background: none; border: none; color: white;
+  font-size: 22px; cursor: pointer;
+}
+#boss-hp-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 20px;
+  background: rgba(0,0,0,0.65);
+  color: white;
+  font-size: 15px;
+}
+#boss-hp-bg {
+  flex: 1; height: 18px;
+  background: #333; border-radius: 9px; overflow: hidden;
+  border: 1px solid #e74c3c44;
+}
+#boss-hp-bar {
+  height: 100%; width: 100%;
+  background: linear-gradient(to right, #e74c3c, #ff6b6b);
+  transition: width 0.3s ease;
+  border-radius: 9px;
+}
+#boss-hp-text { font-weight: bold; color: #e74c3c; min-width: 36px; }
+#boss-hint {
+  padding: 5px 20px;
+  color: rgba(255,255,255,0.5);
+  font-size: 13px;
+  pointer-events: none;
+}
+
+/* ---- GARAGE ---- */
+.garage-panel {
+  background: rgba(8, 8, 25, 0.95);
+  border: 2px solid #2980b9;
+  border-radius: 20px;
+  padding: 32px 40px;
+  color: white;
+  width: min(90vw, 500px);
+  max-height: 85vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 60px rgba(41,128,185,0.2);
+}
+.garage-panel h2 { font-size: 28px; color: #f39c12; text-align: center; }
+
+.garage-item {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 14px 18px;
+  gap: 14px;
+  transition: background 0.2s;
+}
+.garage-item:hover { background: rgba(255,255,255,0.1); }
+.garage-item-info { flex: 1; }
+.garage-item-name    { font-size: 17px; font-weight: bold; margin-bottom: 3px; }
+.garage-item-ability { font-size: 13px; color: #95a5a6; }
+.garage-item-price   { font-size: 13px; color: #e74c3c; margin-top: 4px; }
+
+.garage-buy-btn {
+  background: linear-gradient(135deg, #27ae60, #1e8449);
+  color: white; border: none;
+  padding: 10px 20px; border-radius: 10px;
+  font-size: 15px; font-weight: bold;
+  cursor: pointer; white-space: nowrap;
+  transition: filter 0.2s, transform 0.1s;
+}
+.garage-buy-btn:hover  { filter: brightness(1.15); }
+.garage-buy-btn:active { transform: scale(0.95); }
+
+/* ---- TOAST ---- */
+.toast {
+  position: fixed;
+  bottom: 70px; left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.88);
+  color: white;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  z-index: 999;
+  pointer-events: none;
+  transition: opacity 1s;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 480px) {
+  .menu-panel { padding: 28px 22px; min-width: 260px; }
+  .menu-panel h1 { font-size: 34px; }
+  .btn { width: 200px; font-size: 18px; }
 }

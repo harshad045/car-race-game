@@ -27,10 +27,9 @@ const LevelManager = {
   },
 
   getCoinsReward() {
-    return Phaser.Math.Between(
-      this.coinsPerLevel.min,
-      this.coinsPerLevel.max
-    );
+    return Math.floor(
+      Math.random() * (this.coinsPerLevel.max - this.coinsPerLevel.min + 1)
+    ) + this.coinsPerLevel.min;
   },
 
   nextLevel() {

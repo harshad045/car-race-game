@@ -1,36 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Car Race Game</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
+  <title>Car Race 3D</title>
+  <link rel="stylesheet" href="css/style.css"/>
 </head>
 <body>
-  <div id="game-container"></div>
 
-  <!-- Phaser 3 CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+  <!-- THREE.JS CANVAS (always renders in background) -->
+  <canvas id="game-canvas"></canvas>
 
-  <!-- Utils -->
+  <!-- MAIN MENU -->
+  <div id="screen-menu" class="screen active">
+    <div class="menu-panel">
+      <h1>🏎️ CAR RACE 3D</h1>
+      <div id="menu-coins" class="coin-display">💰 0 Coins</div>
+      <div id="menu-level" class="level-display">Level 1</div>
+      <button class="btn btn-green"  id="btn-start">▶  START</button>
+      <button class="btn btn-blue"   id="btn-garage">🔧  GARAGE</button>
+      <button class="btn btn-gray"   id="btn-settings">⚙️  SETTINGS</button>
+    </div>
+  </div>
+
+  <!-- IN-GAME HUD -->
+  <div id="screen-hud" class="screen">
+    <div id="hud-top">
+      <span id="hud-coins">💰 0</span>
+      <span id="hud-level">Level 1</span>
+      <span id="hud-speed">0 km/h</span>
+      <button id="btn-mute">🔊</button>
+    </div>
+    <div id="hud-map-label"></div>
+    <div id="boost-indicator" style="display:none">⚡ BOOST!</div>
+    <div id="timer-bar-wrap"><div id="timer-bar"></div></div>
+  </div>
+
+  <!-- LEVEL COMPLETE -->
+  <div id="screen-level-complete" class="screen">
+    <div class="menu-panel">
+      <h2>🏁 LEVEL COMPLETE!</h2>
+      <div id="lc-reward" class="coin-display">+90 💰 Coins</div>
+      <div id="lc-level"  class="level-display">Level 1 → 2</div>
+      <div id="lc-surprise" style="display:none;color:#e74c3c;font-weight:bold">🎁 SURPRISE BOX UNLOCKED!</div>
+      <button class="btn btn-green"  id="btn-next-level">NEXT LEVEL ➡</button>
+      <button class="btn btn-gray"   id="btn-menu-from-lc">🏠 Main Menu</button>
+    </div>
+  </div>
+
+  <!-- BOSS HUD -->
+  <div id="screen-boss-hud" class="screen">
+    <div id="boss-top">
+      <span>⚔️ BOSS LEVEL — Shoot to defeat!</span>
+      <button id="btn-boss-mute">🔊</button>
+    </div>
+    <div id="boss-hp-row">
+      <span style="color:#e74c3c;font-weight:bold">BOSS ❤️</span>
+      <div id="boss-hp-bg"><div id="boss-hp-bar"></div></div>
+      <span id="boss-hp-text">5/5</span>
+    </div>
+    <div id="boss-hint">SPACE / Tap to shoot</div>
+  </div>
+
+  <!-- BOSS DEFEATED -->
+  <div id="screen-boss-defeated" class="screen">
+    <div class="menu-panel">
+      <h2 style="color:#f1c40f">🏆 BOSS DEFEATED!</h2>
+      <div id="bd-reward" class="coin-display">+200 💰 Bonus</div>
+      <div style="color:#2ecc71;font-weight:bold;font-size:18px">🚗 New Car Unlocked!</div>
+      <button class="btn btn-purple" id="btn-boss-continue">CONTINUE ➡</button>
+    </div>
+  </div>
+
+  <!-- GARAGE -->
+  <div id="screen-garage" class="screen">
+    <div class="garage-panel">
+      <h2>🔧 GARAGE</h2>
+      <div id="garage-coins" class="coin-display">💰 0 Coins</div>
+      <div id="garage-items"></div>
+      <button class="btn btn-gray" id="btn-garage-back">← BACK</button>
+    </div>
+  </div>
+
+  <!-- Three.js -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+  <!-- Game Utilities -->
   <script src="src/utils/Currency.js"></script>
   <script src="src/utils/LevelManager.js"></script>
   <script src="src/utils/AudioManager.js"></script>
 
-  <!-- Game Objects -->
-  <script src="src/objects/Car.js"></script>
-  <script src="src/objects/Track.js"></script>
-  <script src="src/objects/SurpriseBox.js"></script>
-
-  <!-- Scenes -->
-  <script src="src/scenes/BootScene.js"></script>
-  <script src="src/scenes/MainMenuScene.js"></script>
-  <script src="src/scenes/GarageScene.js"></script>
-  <script src="src/scenes/GameScene.js"></script>
-  <script src="src/scenes/BossLevelScene.js"></script>
-  <script src="src/scenes/UIScene.js"></script>
-
-  <!-- Main Game Entry -->
-  <script src="src/main.js"></script>
+  <!-- 3D Game -->
+  <script src="src/game3d.js"></script>
 </body>
 </html>
