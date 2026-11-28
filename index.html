@@ -8,7 +8,7 @@
 </head>
 <body>
 
-  <!-- THREE.JS CANVAS (always renders in background) -->
+  <!-- THREE.JS CANVAS -->
   <canvas id="game-canvas"></canvas>
 
   <!-- MAIN MENU -->
@@ -17,6 +17,7 @@
       <h1>🏎️ CAR RACE 3D</h1>
       <div id="menu-coins" class="coin-display">💰 0 Coins</div>
       <div id="menu-level" class="level-display">Level 1</div>
+      <div id="menu-car-name" class="car-badge">Car: Street Coupe</div>
       <button class="btn btn-green"  id="btn-start">▶  START</button>
       <button class="btn btn-blue"   id="btn-garage">🔧  GARAGE</button>
       <button class="btn btn-gray"   id="btn-settings">⚙️  SETTINGS</button>
@@ -27,12 +28,20 @@
   <div id="screen-hud" class="screen">
     <div id="hud-top">
       <span id="hud-coins">💰 0</span>
+      <span id="hud-hp">❤️❤️❤️</span>
       <span id="hud-level">Level 1</span>
       <span id="hud-speed">0 km/h</span>
       <button id="btn-mute">🔊</button>
     </div>
     <div id="hud-map-label"></div>
-    <div id="boost-indicator" style="display:none">⚡ BOOST!</div>
+    <div id="boost-indicator" style="display:none">⚡ NITRO BOOST!</div>
+
+    <!-- Mobile Touch Controls -->
+    <div class="touch-controls">
+      <button class="touch-btn" id="touch-left">◀</button>
+      <button class="touch-btn" id="touch-right">▶</button>
+    </div>
+
     <div id="timer-bar-wrap"><div id="timer-bar"></div></div>
   </div>
 
@@ -42,16 +51,35 @@
       <h2>🏁 LEVEL COMPLETE!</h2>
       <div id="lc-reward" class="coin-display">+90 💰 Coins</div>
       <div id="lc-level"  class="level-display">Level 1 → 2</div>
-      <div id="lc-surprise" style="display:none;color:#e74c3c;font-weight:bold">🎁 SURPRISE BOX UNLOCKED!</div>
+
+      <!-- Car Unlock Progress Bar -->
+      <div class="unlock-box">
+        <div id="lc-unlock-label" class="unlock-label">Next Car Unlock: 25%</div>
+        <div class="unlock-bar-bg"><div id="lc-unlock-bar" class="unlock-bar-fill"></div></div>
+      </div>
+
+      <button class="btn btn-gold" id="btn-open-surprise" style="display:none">🎁 OPEN SURPRISE BOX!</button>
       <button class="btn btn-green"  id="btn-next-level">NEXT LEVEL ➡</button>
       <button class="btn btn-gray"   id="btn-menu-from-lc">🏠 Main Menu</button>
+    </div>
+  </div>
+
+  <!-- SURPRISE BOX MODAL -->
+  <div id="screen-surprise" class="screen">
+    <div class="menu-panel">
+      <h2 style="color:#f1c40f">🎁 SURPRISE BOX!</h2>
+      <div id="surprise-icon" class="surprise-big">🎁</div>
+      <div id="surprise-result" class="coin-display">Tap to open your reward!</div>
+      <button class="btn btn-gold"  id="btn-claim-surprise">OPEN BOX ✨</button>
+      <button class="btn btn-green" id="btn-close-surprise" style="display:none">AWESOME! ➡</button>
     </div>
   </div>
 
   <!-- BOSS HUD -->
   <div id="screen-boss-hud" class="screen">
     <div id="boss-top">
-      <span>⚔️ BOSS LEVEL — Shoot to defeat!</span>
+      <span>⚔️ BOSS LEVEL</span>
+      <span id="boss-player-hp">❤️❤️❤️</span>
       <button id="btn-boss-mute">🔊</button>
     </div>
     <div id="boss-hp-row">
@@ -59,7 +87,13 @@
       <div id="boss-hp-bg"><div id="boss-hp-bar"></div></div>
       <span id="boss-hp-text">5/5</span>
     </div>
-    <div id="boss-hint">SPACE / Tap to shoot</div>
+    <div id="boss-hint">SPACE or tap 🔥 to shoot — Dodge red blasts!</div>
+
+    <div class="touch-controls">
+      <button class="touch-btn" id="boss-touch-left">◀</button>
+      <button class="touch-btn touch-shoot" id="boss-touch-shoot">🔥</button>
+      <button class="touch-btn" id="boss-touch-right">▶</button>
+    </div>
   </div>
 
   <!-- BOSS DEFEATED -->
@@ -67,8 +101,18 @@
     <div class="menu-panel">
       <h2 style="color:#f1c40f">🏆 BOSS DEFEATED!</h2>
       <div id="bd-reward" class="coin-display">+200 💰 Bonus</div>
-      <div style="color:#2ecc71;font-weight:bold;font-size:18px">🚗 New Car Unlocked!</div>
+      <div id="bd-unlock-msg" style="color:#2ecc71;font-weight:bold;font-size:18px">🚗 +50% Car Unlock Progress!</div>
       <button class="btn btn-purple" id="btn-boss-continue">CONTINUE ➡</button>
+    </div>
+  </div>
+
+  <!-- GAME OVER / WRECKED -->
+  <div id="screen-gameover" class="screen">
+    <div class="menu-panel" style="border-color:#e74c3c">
+      <h2 style="color:#e74c3c">💥 WRECKED!</h2>
+      <div class="level-display">Your car took too much damage.</div>
+      <button class="btn btn-red"  id="btn-retry">🔄 RETRY LEVEL</button>
+      <button class="btn btn-gray" id="btn-menu-from-go">🏠 Main Menu</button>
     </div>
   </div>
 
@@ -77,8 +121,20 @@
     <div class="garage-panel">
       <h2>🔧 GARAGE</h2>
       <div id="garage-coins" class="coin-display">💰 0 Coins</div>
+      <div id="garage-cars" class="garage-cars-row"></div>
       <div id="garage-items"></div>
-      <button class="btn btn-gray" id="btn-garage-back">← BACK</button>
+      <button class="btn btn-gray" id="btn-garage-back" style="align-self:center">← BACK</button>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="screen-settings" class="screen">
+    <div class="menu-panel">
+      <h2 style="color:#bdc3c7">⚙️ SETTINGS</h2>
+      <button class="btn btn-blue" id="btn-set-sound">🔊 Sound: ON</button>
+      <button class="btn btn-blue" id="btn-set-shadows">✨ Shadows: HIGH</button>
+      <button class="btn btn-red"  id="btn-set-reset">🗑️ Reset Progress</button>
+      <button class="btn btn-gray" id="btn-set-back">← BACK</button>
     </div>
   </div>
 

@@ -81,6 +81,113 @@ html, body {
   color: #bdc3c7;
 }
 
+.car-badge {
+  font-size: 14px;
+  color: #5dade2;
+  background: rgba(93, 173, 226, 0.14);
+  border: 1px solid rgba(93, 173, 226, 0.35);
+  padding: 5px 14px;
+  border-radius: 20px;
+}
+
+/* ---- UNLOCK PROGRESS BAR ---- */
+.unlock-box {
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+.unlock-label {
+  font-size: 14px;
+  color: #ecf0f1;
+  margin-bottom: 6px;
+}
+.unlock-bar-bg {
+  width: 100%;
+  height: 14px;
+  background: #222;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid #f39c1255;
+}
+.unlock-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(to right, #f39c12, #2ecc71);
+  transition: width 0.5s ease;
+}
+
+/* ---- SURPRISE BOX ---- */
+.surprise-big {
+  font-size: 72px;
+  animation: pulse 0.5s infinite alternate;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #f39c12, #d35400);
+  box-shadow: 0 4px 20px rgba(243,156,18,0.45);
+}
+
+/* ---- GARAGE CAR SELECTOR ---- */
+.garage-cars-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.car-card {
+  background: rgba(255,255,255,0.06);
+  border: 2px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  padding: 8px 10px;
+  text-align: center;
+  cursor: pointer;
+  color: #ecf0f1;
+  font-size: 13px;
+}
+.car-card.selected {
+  border-color: #2ecc71;
+  background: rgba(46, 204, 113, 0.16);
+}
+.car-card.locked {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+.car-card-title { font-weight: bold; font-size: 14px; margin-bottom: 2px; }
+.car-card-sub { font-size: 11px; color: #bdc3c7; }
+
+/* ---- TOUCH CONTROLS ---- */
+.touch-controls {
+  position: fixed;
+  bottom: 24px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 22px;
+  pointer-events: none;
+  z-index: 20;
+}
+.touch-btn {
+  pointer-events: auto;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.35);
+  background: rgba(0,0,0,0.45);
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+.touch-btn:active {
+  background: rgba(243,156,18,0.65);
+  transform: scale(0.92);
+}
+.touch-shoot {
+  border-color: rgba(231,76,60,0.7);
+  background: rgba(192,57,43,0.55);
+}
+
 /* ---- BUTTONS ---- */
 .btn {
   padding: 15px 0;
